@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="attr" name="camera_id" id="0x7f010000" />
+    <public type="attr" name="show_fps" id="0x7f010001" />
+    <public type="id" name="any" id="0x7f020000" />
+    <public type="id" name="back" id="0x7f020001" />
+    <public type="id" name="front" id="0x7f020002" />
+    <public type="mipmap" name="ic_launcher" id="0x7f030000" />
+    <public type="mipmap" name="ic_launcher_round" id="0x7f030001" />
+    <public type="string" name="accessibility_service_description" id="0x7f040000" />
+    <public type="string" name="accessibility_service_label" id="0x7f040001" />
+    <public type="string" name="app_name" id="0x7f040002" />
+    <public type="style" name="Theme.AutoDLS" id="0x7f050000" />
+    <public type="xml" name="accessibility_service_config" id="0x7f070000" />
+</resources>

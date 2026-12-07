@@ -1,0 +1,233 @@
+{
+  "Controls": {
+    "JOY": {
+      "x": 135,
+      "y": 404,
+      "radius": 50
+    },
+    "JOY_POINTS": {
+      "UP": {
+        "x": 135,
+        "y": 354
+      },
+      "UP_LEFT": {
+        "x": 101,
+        "y": 368
+      },
+      "UP_RIGHT": {
+        "x": 169,
+        "y": 368
+      },
+      "LEFT": {
+        "x": 85,
+        "y": 404
+      },
+      "RIGHT": {
+        "x": 185,
+        "y": 404
+      },
+      "AIM_L": {
+        "x": 113,
+        "y": 330
+      },
+      "AIM_R": {
+        "x": 157,
+        "y": 330
+      },
+      "AIM5_L": {
+        "x": 131,
+        "y": 354
+      },
+      "AIM5_R": {
+        "x": 139,
+        "y": 354
+      },
+      "SHOT5_L": {
+        "x": 131,
+        "y": 354
+      },
+      "SHOT5_R": {
+        "x": 139,
+        "y": 354
+      },
+      "FREEKICK_L": {
+        "x": 120,
+        "y": 335
+      },
+      "FREEKICK_R": {
+        "x": 150,
+        "y": 335
+      }
+    },
+    "BTN_RANDOM_RADIUS": 40,
+    "BTN_A": {
+      "x": 883,
+      "y": 460
+    },
+    "BTN_B": {
+      "x": 739,
+      "y": 460
+    },
+    "BTN_C": {
+      "x": 880,
+      "y": 320
+    },
+    "BTN_S": {
+      "x": 700,
+      "y": 300
+    },
+    "GOAL_TARGET": {
+      "x": 480,
+      "y": 385
+    }
+  },
+  "Regions": {
+    "MAP_AREA": [
+      428,
+      381,
+      101,
+      148
+    ],
+    "SETPIECE": [
+      700,
+      1,
+      250,
+      60
+    ],
+    "AD_Regions": {
+      "A1": [
+        816,
+        270,
+        129,
+        90
+      ],
+      "A2": [
+        690,
+        400,
+        116,
+        66
+      ],
+      "A3": [
+        836,
+        414,
+        112,
+        75
+      ],
+      "D1": [
+        816,
+        270,
+        129,
+        90
+      ],
+      "D2": [
+        690,
+        400,
+        116,
+        66
+      ],
+      "D3": [
+        836,
+        414,
+        112,
+        75
+      ]
+    }
+  },
+  "Vision": {
+    "TH_AD": 0.75,
+    "TH_BALL": 0.7,
+    "TH_MYBALL": 0.7,
+    "TH_SETPIECE": 0.75,
+    "TH_KHANCAP": 0.8,
+    "TH_MENU": 0.78,
+    "TH_QC": 0.75,
+    "STATE_HOLD_MS": 1000,
+    "BALL_LOST_MS": 500,
+    "MYBALL_HOLD_MS": 300,
+    "VISION_STALE_MS": 1500,
+    "ACTIVE_VISION_INTERVAL_MS": 22,
+    "IDLE_VISION_INTERVAL_MS": 55,
+    "PAUSED_VISION_INTERVAL_MS": 180,
+    "ACTIVE_CAPTURE_INTERVAL_MS": 30,
+    "IDLE_CAPTURE_INTERVAL_MS": 45,
+    "MENU_ROI_PAD_PX": 25,
+    "SETPIECE_ROI_PAD_PX": 8,
+    "AD_ROI_PAD_PX": 10,
+    "MENU_FRAME_BUDGET_MS": 25,
+    "KHANCAP_INTERVAL_MS": 450
+  },
+  "Action": {
+    "Distance": {
+      "ShotNear": 30,
+      "ShotMid": 40,
+      "DribbleMax": 60,
+      "PassWingMin": 55,
+      "PassWingMax": 73,
+      "PassWingCenterXMin": 465,
+      "PassWingCenterXMax": 495,
+      "PassMin": 85,
+      "PassMax": 120,
+      "ClearMax": 250
+    },
+    "Wing": {
+      "LeftXMin": 437,
+      "LeftXMax": 460,
+      "RightXMin": 500,
+      "RightXMax": 523,
+      "YTop": 382,
+      "YBottom": 445,
+      "DribbleEnterY": 442,
+      "CrossTriggerY": 430,
+      "SprintTapY": 462,
+      "SprintIntervalMs": 600,
+      "CutbackDx": 40,
+      "CrossFarDx": 28,
+      "CrossMidDx": 22
+    },
+    "Power": {
+      "Pen": 220,
+      "Freekick": 370,
+      "ShotA1": 160,
+      "ShotA2": 220,
+      "Pass": 300,
+      "Clear": 350,
+      "CrossCutbackA": 250,
+      "CrossFarB": 600,
+      "CrossMidB": 400,
+      "CrossNearB": 300,
+      "VolleyA": 100,
+      "CornerKickA": 1000,
+      "CornerCrossB": 300,
+      "SprintTapS": 100
+    },
+    "Sleep": {
+      "WaitBallFly": 550,
+      "WaitPass": 1850,
+      "WaitClear": 850,
+      "DribbleStep1": 350,
+      "DribbleStep2": 800,
+      "MenuNoneStableMs": 1000,
+      "MenuAntiStuckMs": 20000,
+      "MenuPostClickMs": 1500,
+      "MenuPostClickJitterMs": 500,
+      "ClearWaitMs": 2000,
+      "ClearVaogameWaitMs": 10000,
+      "ClearTimeoutMs": 6000,
+      "AdWatchMs": 15000,
+      "AdExitMaxMs": 50000,
+      "TimeplayMs": 2000
+    }
+  },
+  "Hand": {
+    "AutoClickPadRatio": 0.2,
+    "AutoClickHoldMinMs": 75,
+    "AutoClickHoldMaxMs": 85,
+    "JoyHoldSegMs": 200,
+    "DefenseHoldSegMs": 220
+  },
+  "Anchors": {
+    "doihinh": "TOP_CENTER",
+    "dteam": "BOTTOM_CENTER",
+    "c5remaining": "BOTTOM_RIGHT"
+  }
+}

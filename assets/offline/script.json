@@ -1,0 +1,899 @@
+{
+  "rules": [
+    {
+      "id": "kc_break",
+      "name": "Khẩn cấp: Thấy chữ BREAK -> Dừng Bot ngay",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "khanCapContains": "BREAK"
+      },
+      "do": [
+        {
+          "cmd": "releaseall"
+        },
+        {
+          "cmd": "stop"
+        }
+      ]
+    },
+    {
+      "id": "kc_autoclick",
+      "name": "Khẩn cấp: Click nút boot / thaynguoi",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "khanCapContains": "*"
+      },
+      "do": [
+        {
+          "cmd": "auto_click",
+          "target": "khanCap"
+        }
+      ]
+    },
+    {
+      "id": "sp_freekick",
+      "name": "Cố định: Đá phạt trực tiếp (FREEKICK)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "setPiece": "FREEKICK"
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "releaseall"
+        },
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "FREEKICK_L",
+          "right": "FREEKICK_R",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "releaseall"
+        }
+      ]
+    },
+    {
+      "id": "sp_corner",
+      "name": "Cố định: Phạt góc 3 giai đoạn (CORNER)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "setPiece": "CORNER"
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 1000
+        },
+        {
+          "cmd": "wait",
+          "ms": 1400
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "releaseall"
+        }
+      ]
+    },
+    {
+      "id": "sp_penalty",
+      "name": "Cố định: Đá phạt đền (PENALTY)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "setPiece": "PENALTY"
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "steer_random",
+          "choices": [
+            "AIM_L",
+            "AIM_R"
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 220
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "releaseall"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "id": "def_steal_switch",
+      "name": "Phòng thủ: Cướp bóng -> Khóa Tấn công 500ms",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "DEFENSE",
+        "stealTriggered": true
+      },
+      "do": [
+        {
+          "cmd": "releasebtn"
+        },
+        {
+          "cmd": "lock_attack",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "def_press_b",
+      "name": "Phòng thủ: Đè phím B (K) + Tiến UP",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "DEFENSE"
+      },
+      "do": [
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "hold",
+          "btn": "B"
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_cross_cutback_a",
+      "name": "Căng ngang Cutback A (dx >= 40)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMax": 410,
+        "dxMin": 40
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 250
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "FREEKICK_L",
+          "right": "FREEKICK_R",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_cross_far_b",
+      "name": "Tạt xa B (dx >= 28)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMax": 410,
+        "dxMin": 28
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 600
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "FREEKICK_L",
+          "right": "FREEKICK_R",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_cross_mid_b",
+      "name": "Tấn công: Tạt tầm trung B (dx >= 22)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMax": 410,
+        "dxMin": 22
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 400
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "FREEKICK_L",
+          "right": "FREEKICK_R",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_cross_near_b",
+      "name": "Tấn công: Tạt gần B (dx < 22)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMax": 410
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "FREEKICK_L",
+          "right": "FREEKICK_R",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_sprint",
+      "name": "Dốc biên sâu + Bật tốc S(I)",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMin": 435
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "S",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        }
+      ]
+    },
+    {
+      "id": "atk_wing_dribble_up",
+      "name": "Dẫn bóng dọc biên",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "ATTACK",
+        "inWingZone": true,
+        "byMin": 410,
+        "byMax": 430
+      },
+      "do": [
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_LEFT",
+          "right": "UP_RIGHT",
+          "fallback": "UP"
+        }
+      ]
+    },
+    {
+      "id": "atk_pass_wing",
+      "name": "Tấn công: Chuyền bóng ra cánh (55 < d < 73)",
+      "enabled": false,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMin": 55,
+        "dMax": 73,
+        "bxMin": 465,
+        "bxMax": 495
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 50
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "LEFT",
+          "right": "RIGHT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "wait",
+          "ms": 100
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "id": "atk_shot_near",
+      "name": "Sút gần A1 (d <= 20)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMax": 20
+      },
+      "do": [
+        {
+          "cmd": "steer_random",
+          "choices": [
+            "AIM5_L",
+            "AIM5_R"
+          ]
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": "$Power.ShotA1"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "releaseall"
+        }
+      ]
+    },
+    {
+      "id": "atk_shot_mid",
+      "name": "Sút xa A2 (20 < d <= 30)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMin": 20,
+        "dMax": 30
+      },
+      "do": [
+        {
+          "cmd": "steer_random",
+          "choices": [
+            "AIM5_L",
+            "AIM5_R"
+          ]
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": "$Power.ShotA2"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "releaseall"
+        }
+      ]
+    },
+    {
+      "id": "atk_dribble",
+      "name": "Đảo bóng (Múa bóng)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMin": 25,
+        "dMax": 35
+      },
+      "do": [
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "steer_by_ball_side",
+          "left": "UP_RIGHT",
+          "right": "UP_LEFT",
+          "fallback": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "id": "atk_pass_mid",
+      "name": "Chuyền B giữa sân (75 < d < 120)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMin": 75,
+        "dMax": 120
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "B",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "wait",
+          "ms": 1800
+        }
+      ]
+    },
+    {
+      "id": "atk_clear",
+      "name": "Phá bóng giải nguy (d >= 120)",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "ATTACK",
+        "ballFound": true,
+        "dMin": 120,
+        "dMax": 250
+      },
+      "do": [
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        },
+        {
+          "cmd": "press",
+          "btn": "A",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "id": "atk_default_up",
+      "name": "Chạy tiến lên (UP)",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "ATTACK"
+      },
+      "do": [
+        {
+          "cmd": "steer",
+          "dir": "UP"
+        }
+      ]
+    },
+    {
+      "id": "none_break",
+      "name": "An toàn Menu: Thấy BREAK -> Dừng Bot ngay",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "NONE",
+        "menuNameContains": "BREAK"
+      },
+      "do": [
+        {
+          "cmd": "releaseall"
+        },
+        {
+          "cmd": "stop"
+        }
+      ]
+    },
+    {
+      "id": "none_clear",
+      "name": "Tìm Vào Game sau Clear",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "NONE",
+        "menuNameContains": "clear"
+      },
+      "do": [
+        {
+          "cmd": "menuclearflow"
+        }
+      ]
+    },
+    {
+      "id": "none_continue_qc",
+      "name": "Click Continue -> Xem QC nếu thấy Home",
+      "enabled": false,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "NONE",
+        "menuNameAny": [
+          "b2continiu",
+          "continue",
+          "tieptuc"
+        ]
+      },
+      "do": [
+        {
+          "cmd": "menucontinueqcflow"
+        }
+      ]
+    },
+    {
+      "id": "none_doihinh",
+      "name": "Click Đổi đội hình 3 bước",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "NONE",
+        "menuNameEquals": "doihinh"
+      },
+      "do": [
+        {
+          "cmd": "auto_click",
+          "target": "menu"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "auto_click",
+          "x": 21,
+          "y": 18,
+          "w": 24,
+          "h": 16
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "id": "none_skip",
+      "name": "Menu: Thấy skip -> Click 1 phát tâm màn hình rồi chờ 500ms",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "NONE",
+        "menuNameContains": "skip"
+      },
+      "do": [
+        {
+          "cmd": "auto_click",
+          "x": 430,
+          "y": 220,
+          "w": 100,
+          "h": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "none_5remaining",
+      "name": "Menu: Thấy 5 REMAINING -> Ấn nút Back góc trên trái",
+      "enabled": true,
+      "lockUntilComplete": true,
+      "when": {
+        "state": "NONE",
+        "menuNameContains": "5remaining"
+      },
+      "do": [
+        {
+          "cmd": "auto_click",
+          "x": 27,
+          "y": 16,
+          "w": 24,
+          "h": 18
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "id": "none_generic",
+      "name": "Click nút Menu bất kỳ khớp mẫu",
+      "enabled": true,
+      "lockUntilComplete": false,
+      "when": {
+        "state": "NONE",
+        "menuNameContains": "*"
+      },
+      "do": [
+        {
+          "cmd": "auto_click",
+          "target": "menu"
+        },
+        {
+          "cmd": "wait",
+          "ms": "$Sleep.MenuPostClickMs"
+        }
+      ]
+    }
+  ]
+}

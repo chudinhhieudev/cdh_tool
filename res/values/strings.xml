@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">Tiện ích hỗ trợ hiển thị và thao tác chạm nhanh trên màn hình.</string>
+    <string name="accessibility_service_label">AutoDLS</string>
+    <string name="app_name">AutoDLS</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="com.cdh.autodls" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:maxSdkVersion="32" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:maxSdkVersion="29" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <queries>
+        <package android:name="com.firsttouchgames.dls7"/>
+    </queries>
+    <application android:allowBackup="false" android:debuggable="true" android:extractNativeLibs="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="com.talds.bot.OfflineApp" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.AutoDLS">
+        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTop" android:name="com.talds.bot.ui.SetupActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTop" android:name="com.talds.bot.ui.LicenseActivity"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTop" android:name="com.talds.bot.ui.MainActivity"/>
+        <service android:exported="false" android:foregroundServiceType="mediaProjection" android:name="com.talds.bot.capture.ScreenCaptureService"/>
+        <service android:directBootAware="true" android:enabled="true" android:exported="true" android:label="@string/accessibility_service_label" android:name="com.talds.bot.service.BotAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:process=":a11y" android:stopWithTask="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config"/>
+        </service>
+        <service android:directBootAware="true" android:enabled="true" android:exported="false" android:name="com.talds.bot.hand.HandBridgeService" android:process=":a11y" android:stopWithTask="false"/>
+    </application>
+</manifest>
